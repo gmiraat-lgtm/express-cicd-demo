@@ -1,7 +1,7 @@
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
-const VERSION = 'v1';
+const VERSION = 'v2';
 
 // Application-level middleware: every request passes through this logger
 app.use((req, res, next) => {
