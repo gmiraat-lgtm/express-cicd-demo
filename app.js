@@ -1,7 +1,7 @@
 const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
-const VERSION = 'v3';
+const VERSION = 'v4';
 
 // Application-level middleware: every request passes through this logger
 app.use((req, res, next) => {
@@ -20,12 +20,12 @@ function requireKey(req, res, next) {
 
 app.get('/', (req, res) => {
   res.send('<h1>Express CI/CD Demo ' + VERSION + '</h1>' +
-    '<p>Module 6 - deployed automatically on every git push.</p>' +
+    '<p>Module 7 - deployed automatically on every git push.</p>' +
     '<p>Routes: <a href="/about">/about</a> | <a href="/api/info">/api/info</a> | <a href="/admin">/admin</a> (protected)</p>');
 });
 
 app.get('/about', (req, res) => {
-  res.send('<h1>About</h1><p>Miraat Gupta - iQTech internship, Module 6. App version ' + VERSION + '.</p>');
+  res.send('<h1>About</h1><p>Miraat Gupta - iQTech internship, Module 7. App version ' + VERSION + '.</p>');
 });
 
 app.get('/api/info', (req, res) => {
