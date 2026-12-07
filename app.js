@@ -32,8 +32,14 @@ app.get('/api/info', (req, res) => {
   res.json({ app: 'express-cicd-demo', version: VERSION, time: new Date().toISOString() });
 });
 
+app.get('/status', (req, res) => {
+  res.send('<h1>Status</h1><p>App version ' + VERSION + '.</p>' +
+    '<p>Server time: ' + new Date().toISOString() + '</p>' +
+    '<p>Uptime since last deployment: ' + Math.round(process.uptime()) + ' seconds</p>');
+});
 app.get('/admin', requireKey, (req, res) => {
   res.send('<h1>Admin area</h1><p>You passed the route-level middleware check.</p>');
 });
 
 app.listen(PORT, () => console.log('Server running on port ' + PORT + ' - version ' + VERSION));
+
