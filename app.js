@@ -21,7 +21,7 @@ function requireKey(req, res, next) {
 app.get('/', (req, res) => {
   res.send('<h1>Express CI/CD Demo ' + VERSION + '</h1>' +
     '<p>Module 7 - deployed automatically on every git push.</p>' +
-    '<p>Routes: <a href="/about">/about</a> | <a href="/api/info">/api/info</a> | <a href="/admin">/admin</a> (protected)</p>');
+    '<p>Routes: <a href="/about">/about</a> | <a href="/api/info">/api/info</a> | <a href="/status">/status</a> | <a href="/admin">/admin</a> (protected)</p>');
 });
 
 app.get('/about', (req, res) => {
@@ -42,4 +42,5 @@ app.get('/admin', requireKey, (req, res) => {
 });
 
 app.listen(PORT, () => console.log('Server running on port ' + PORT + ' - version ' + VERSION));
+
 
